@@ -1,0 +1,183 @@
+import paho.mqtt.client as mqtt
+import hashlib
+import hmac
+import json
+import time
+import PCF8591 as ADC
+import RPi.GPIO as GPIO
+import math
+
+Buzzer = 17  # pin11
+PWM_FREQ = 1000  # 调整频率可改变音调，1000Hz为适中频率
+
+
+def setupp(pin):
+    global BuzzerPin, pwm
+    BuzzerPin = pin
+    GPIO.setmode(GPIO.BCM)  # 管脚映射，采用BCM编码
+    GPIO.setup(BuzzerPin, GPIO.OUT)
+    GPIO.output(BuzzerPin, GPIO.HIGH)
+
+    # 创建PWM对象，较高占空比可增大音量
+    pwm = GPIO.PWM(BuzzerPin, PWM_FREQ)
+    pwm.start(0)  # 初始占空比为0（无声）
+
+
+def set_volume(volume):
+    """设置蜂鸣器音量，volume范围0-100"""
+    if 0 <= volume <= 100:
+        pwm.ChangeDutyCycle(volume)
+    else:
+        raise ValueError("音量需在0-100之间")
+
+
+def on(volume=80):
+    """以指定音量发声"""
+    set_volume(volume)
+
+
+def off():
+    """停止发声"""
+    set_volume(0)
+
+
+def beep(duration, volume=80):
+    """按指定音量和时长发声"""
+    on(volume)
+    time.sleep(duration)
+    off()
+    time.sleep(duration)
+
+# 阿里云IoT配置
+options = {
+    'productKey': 'ifm3PFXYMiI',
+    'deviceName': 'send',
+    'deviceSecret': '2d9604f6a46c9b354b64c2d4a702b644',
+    'regionId': 'cn-shanghai'
+}
+
+HOST = options['productKey'] + '.iot-as-mqtt.' + options['regionId'] + '.aliyuncs.com'
+PORT = 1883
+PUB_TOPIC = "/sys/" + options['productKey'] + "/" + options['deviceName'] + "/thing/event/property/post"
+
+# 温度传感器配置
+makerobo_DO = 18  # 温度传感器Do管脚
+GPIO.setmode(GPIO.BCM)  # 管脚映射，采用BCM编码
+
+# MQTT客户端对象
+mqtt_client = None
+# 存储温度数据的数组
+temperature_data_array = []
+# 数据数组大小
+ARRAY_SIZE = 10
+# 采样间隔(秒)
+SAMPLING_INTERVAL = 1
+
+
+# MQTT回调函数
+def on_connect(client, userdata, flags, rc):
+    print("Connected with result code " + str(rc))
+
+
+def on_message(client, userdata, msg):
+    print(msg.topic + " " + str(msg.payload))
+
+
+def hmacsha1(key, msg):
+    return hmac.new(key.encode(), msg.encode(), hashlib.sha1).hexdigest()
+
+
+def getAliyunIoTClient():
+    timestamp = str(int(time.time()))
+    client = mqtt.Client(client_id=f"paho.py|securemode=3,signmethod=hmacsha1,timestamp={timestamp}|",
+                         protocol=mqtt.MQTTv311)
+    USER_NAME = options['deviceName'] + "&" + options['productKey']
+    CONTENT_STR_FORMAT = f"clientIdpaho.pydeviceName{options['deviceName']}productKey{options['productKey']}timestamp{timestamp}"
+    PWD = hmacsha1(options['deviceSecret'], CONTENT_STR_FORMAT)
+    client.username_pw_set(USER_NAME, PWD)
+    return client
+
+
+# 上传数据到阿里云
+def upload_data_to_aliyun(data):
+    try:
+        payload_json = {
+            'id': int(time.time()),
+            'params': data,
+            'method': "thing.event.property.post"
+        }
+        print('Uploading data to AliCloud IoT: ' + str(payload_json))
+        mqtt_client.publish(PUB_TOPIC, payload=json.dumps(payload_json), qos=1)
+    except Exception as e:
+        print(f"Error uploading to AliCloud: {e}")
+
+
+# 读取温度传感器数据
+def read_temperature():
+    makerobo_analogVal = ADC.read(0)  # 读取AIN0上的模拟值
+    makerobo_Vr = 5 * float(makerobo_analogVal) / 255  # 转换到5V范围
+    makerobo_Rt = 10000 * makerobo_Vr / (5 - makerobo_Vr)
+    makerobo_temp = 1 / (((math.log(makerobo_Rt / 10000)) / 3950) + (1 / (273.15 + 25)))
+    makerobo_temp = makerobo_temp - 273.15
+    return makerobo_temp
+
+
+# 初始化设置
+def setup():
+    global mqtt_client
+    # 初始化MQTT客户端
+    mqtt_client = getAliyunIoTClient()
+    mqtt_client.on_connect = on_connect
+    mqtt_client.on_message = on_message
+    mqtt_client.connect(HOST, PORT, 300)
+    mqtt_client.loop_start()  # 启动MQTT循环线程
+
+    # 初始化温度传感器
+    ADC.setup(0x48)  # 设置PCF8591模块地址
+    GPIO.setup(makerobo_DO, GPIO.IN)  # 温度传感器DO端口设置为输入模式
+
+
+# 主函数
+def main():
+    try:
+        setup()  # 初始化程序
+        setupp(Buzzer)
+        print("Temperature monitoring system started. Sampling every", SAMPLING_INTERVAL, "seconds.")
+        print("Data will be uploaded when", ARRAY_SIZE, "samples are collected.")
+
+        while True:
+            # 读取当前温度
+            current_temp = read_temperature()
+            print(f"Current temperature: {current_temp:.2f}°C")
+
+            # 将温度添加到数组
+            temperature_data_array.append(current_temp)
+
+            # 当数组达到指定大小时，上传数据并清空数组
+            if len(temperature_data_array) >= ARRAY_SIZE:
+                upload_data = {
+                    'temperature_array': temperature_data_array
+                }
+                upload_data_to_aliyun(upload_data)
+                temperature_data_array.clear()  # 清空数组
+                beep(1, 80)
+
+            time.sleep(SAMPLING_INTERVAL)  # 等待下一次采样
+
+    except KeyboardInterrupt:  # 当按下Ctrl+C时，将执行退出程序
+        if mqtt_client:
+            mqtt_client.loop_stop()
+            mqtt_client.disconnect()
+        GPIO.cleanup()  # 清理GPIO
+        print("Program terminated")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        if mqtt_client:
+            mqtt_client.loop_stop()
+            mqtt_client.disconnect()
+        GPIO.cleanup()  # 清理GPIO
+
+
+# 程序入口
+if __name__ == "__main__":
+    main()

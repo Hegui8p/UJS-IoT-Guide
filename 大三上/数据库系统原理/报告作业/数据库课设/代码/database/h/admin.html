@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>书店系统 - 管理员界面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .nav-bar {
+            background-color: #007AFF;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-brand {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .nav-link.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .logout-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 20px;
+        }
+
+        .logout-btn:hover {
+            background-color: #cc0000;
+        }
+
+        .content {
+            margin-top: 80px;
+            padding: 20px;
+        }
+
+        .content > div {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #007AFF;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #333;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e9e9e9;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007AFF;
+            color: white;
+            cursor: pointer;
+        }
+
+        .pagination button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+        }
+
+        /* 进货管理部分的样式 */
+        .purchase-container {
+            padding: 20px;
+            margin-top: 80px;
+        }
+
+        .book-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .book-item {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 280px;
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+
+        .book-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .book-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .book-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .low-stock {
+            color: #ff4d4d !important;
+            font-weight: bold;
+        }
+
+        .purchase-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 20px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .purchase-form input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .purchase-form button {
+            padding: 10px 20px;
+            background-color: #007AFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .purchase-form button:hover {
+            background-color: #0056b3;
+        }
+
+        .month-selector {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .month-selector select {
+            padding: 8px 16px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .statistics-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">书店管理系统</a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" onclick="showContent('purchase')">进货管理</a>
+                <a href="#" class="nav-link" onclick="showContent('statistics')">销售统计</a>
+                <a href="#" class="nav-link" onclick="showContent('orders')">订单管理</a>
+                <a href="#" class="nav-link" onclick="showContent('sales')">销售记录</a>
+                <a href="#" class="nav-link" onclick="showContent('returns')">退货记录</a>
+                <a href="#" class="nav-link" onclick="showContent('inventory')">库存信息</a>
+                <button class="logout-btn" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content">
+        <!-- 进货管理 -->
+        <div id="purchase-content">
+            <div class="purchase-container">
+                <h2>进货管理</h2>
+                <div id="book-list" class="book-list"></div>
+                <div class="purchase-form">
+                    <input type="number" id="book-id" placeholder="输入书籍ID">
+
+                    <button onclick="purchase()">确认进货</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 销售统计 -->
+        <div id="statistics-content">
+            <h2>销售统计</h2>
+            <div class="month-selector">
+                <select id="month-select" onchange="fetchStatistics()">
+                    <option value="">选择月份</option>
+                </select>
+            </div>
+            <div class="statistics-container">
+                <div id="statistics-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>书籍ID</th>
+                                <th>书籍名称</th>
+                                <th>销售排名</th>
+                                <th>销售数量</th>
+                                <th>销售总额</th>
+                                <th>月度总销量</th>
+                                <th>月度总销售额</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statistics-table-body"></tbody>
+                    </table>
+                </div>
+                <div class="chart-container">
+                    <canvas id="sales-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 订单管理 -->
+        <div id="orders-content">
+            <h2>订单管理</h2>
+            <div id="orders-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>订单编号</th>
+                            <th>下单时间</th>
+                            <th>单价 (元)</th>
+                            <th>数量</th>
+                            <th>总价 (元)</th>
+                            <th>订单状态</th>
+                            <th>书籍名称</th>
+                            <th>用户ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="orders-pagination"></div>
+        </div>
+                <!-- 销售记录 -->
+                <div id="sales-content">
+                    <h2>销售记录</h2>
+                    <div id="sales-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>销售ID</th>
+                                    <th>订单ID</th>
+                                    <th>书籍名称</th>
+                                    <th>用户ID</th>
+                                    <th>下单时间</th>
+                                    <th>单价</th>
+                                    <th>数量</th>
+                                    <th>总价</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="sales-pagination"></div>
+                </div>
+        
+                <!-- 退货记录 -->
+                <div id="returns-content">
+                    <h2>退货记录</h2>
+                    <div id="returns-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>退货ID</th>
+                                    <th>订单ID</th>
+                                    <th>书籍名称</th>
+                                    <th>用户ID</th>
+                                    <th>下单时间</th>
+                                    <th>单价</th>
+                                    <th>数量</th>
+                                    <th>总价</th>
+                                </tr>
+                            </thead>
+                            <tbody id="returns-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="returns-pagination"></div>
+                </div>
+        
+                <!-- 库存信息 -->
+                <div id="inventory-content">
+                    <h2>供应商信息</h2>
+                    <div id="suppliers-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>供应商 ID</th>
+                                    <th>供应商名称</th>
+                                    <th>书籍 ID</th>
+                                    <th>书籍名称</th>
+                                    <th>供应价格</th>
+                                </tr>
+                            </thead>
+                            <tbody id="suppliers-table-body"></tbody>
+                        </table>
+                    </div>
+                    <h2>进货记录</h2>
+                    <div id="inventory-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>进货ID</th>
+                                    <th>书籍名称</th>
+                                    <th>进货数量</th>
+                                    <th>进货单价</th>
+                                    <th>进货总价</th>
+                                    <th>进货时间</th>
+                                    <th>供应商名称</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                // 页面内容切换
+                function showContent(page) {
+                    const contents = document.querySelectorAll('.content > div');
+                    const links = document.querySelectorAll('.nav-link');
+                    
+                    contents.forEach(content => content.style.display = 'none');
+                    links.forEach(link => link.classList.remove('active'));
+                    
+                    document.getElementById(`${page}-content`).style.display = 'block';
+                    document.querySelector(`.nav-link[onclick="showContent('${page}')"]`).classList.add('active');
+                    
+                    // 加载对应页面的数据
+                    switch(page) {
+                        case 'purchase':
+                            fetchBooks();
+                            break;
+                        case 'statistics':
+                            fetchStatistics();
+                            break;
+                        case 'orders':
+                            fetchOrders();
+                            break;
+                        case 'sales':
+                            fetchSales();
+                            break;
+                        case 'returns':
+                            fetchReturnOrders();
+                            break;
+                        case 'inventory':
+                            fetchSuppliers();
+                            fetchInventory();
+                            break;
+                    }
+                }
+        
+                // 进货管理相关函数
+                async function fetchBooks() {
+                    try {
+                        const response = await fetch('http://127.0.0.1:5000/get_all_books', {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        const data = await response.json();
+                        const bookList = document.getElementById('book-list');
+                        bookList.innerHTML = '';
+                        data.books.forEach((book, index) => {
+                            const bookItem = document.createElement('div');
+                            bookItem.className = 'book-item';
+                            let stockClass = book.BookNumber < 10 ? 'low-stock' : '';
+                            bookItem.innerHTML = `
+                                <img src="${index + 1}.jpg" alt="${book.BookName}">
+                                <div class="book-info">
+                                    <h3>${book.BookName}</h3>
+                                    <p>作者: ${book.Author}</p>
+                                    <p>出版社: ${book.Publisher}</p>
+                                    <p>价格: ￥${book.BookPrice}</p>
+                                    <p class="${stockClass}">库存: ${book.BookNumber}</p>
+                                </div>
+                            `;
+                            bookItem.onclick = () => {
+                                document.getElementById('book-id').value = book.BookID;
+                            };
+                            bookList.appendChild(bookItem);
+                        });
+                    } catch (error) {
+                        console.error("Fetch error:", error);
+                    }
+                }
+        
+                async function purchase() {
+                    const bookId = document.getElementById('book-id').value;
+                    try {
+                        const response = await fetch(`http://127.0.0.1:5000/purchase/${bookId}`, {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            if (response.status === 404) {
+                                alert("未找到书籍或没有销售数据");
+                            } else if (response.status === 500) {
+                                alert("服务器内部错误，请稍后重试");
+                            } else {
+                                alert("请求失败，请检查网络或联系管理员");
+                            }
+                            return;
+                        }
+                        const data = await response.json();
+                        alert(data.message);
+                        fetchBooks();
+                    } catch (error) {
+                        console.error("Purchase error:", error);
+                        alert("进货失败，请稍后重试");
+                    }
+                }
+        
+                // 销售统计相关函数
+                async function fetchStatistics() {
+                    try {
+                        const response = await fetch('http://127.0.0.1:5000/statistics', {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        const data = await response.json();
+                        
+                        // 处理月份选择器
+                        const monthSelect = document.getElementById('month-select');
+                        if (monthSelect.options.length <= 1) {
+                            const months = [...new Set(data.statistics_report.map(item => item.sale_month))];
+                            months.sort().forEach(month => {
+                                const option = document.createElement('option');
+                                option.value = month;
+                                option.textContent = month;
+                                monthSelect.appendChild(option);
+                            });
+                        }
+
+                        const selectedMonth = monthSelect.value;
+                        if (!selectedMonth) return;
+
+                        // 过滤选中月份的数据
+                        const monthlyData = data.statistics_report.filter(item => item.sale_month === selectedMonth);
+                        
+                        // 渲染表格
+                        const tableBody = document.getElementById('statistics-table-body');
+                        tableBody.innerHTML = '';
+                        monthlyData.forEach(report => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${report.book_id}</td>
+                                <td>${report.book_name}</td>
+                                <td>${report.sales_rank}</td>
+                                <td>${report.total_books_sold}</td>
+                                <td>￥${report.total_book_sales}</td>
+                                <td>${report.total_sales_volume}</td>
+                                <td>￥${report.total_sales_amount}</td>
+                            `;
+                            tableBody.appendChild(row);
+                        });
+
+                        // 渲染图表
+                        const ctx = document.getElementById('sales-chart').getContext('2d');
+                        if (window.salesChart) {
+                            window.salesChart.destroy();
+                        }
+                        window.salesChart = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: monthlyData.map(item => item.book_name),
+                                datasets: [
+                                    {
+                                        label: '销售数量',
+                                        data: monthlyData.map(item => item.total_books_sold),
+                                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                                        borderColor: 'rgba(54, 162, 235, 1)',
+                                        borderWidth: 1,
+                                        yAxisID: 'y'
+                                    },
+                                    {
+                                        label: '销售金额(￥)',
+                                        data: monthlyData.map(item => parseFloat(item.total_book_sales)),
+                                        backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                                        borderColor: 'rgba(255, 99, 132, 1)',
+                                        borderWidth: 1,
+                                        yAxisID: 'y1'
+                                    }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        position: 'left',
+                                        title: {
+                                            display: true,
+                                            text: '销售数量'
+                                        }
+                                    },
+                                    y1: {
+                                        beginAtZero: true,
+                                        position: 'right',
+                                        title: {
+                                            display: true,
+                                            text: '销售金额(￥)'
+                                        }
+                                    }
+                                },
+                                plugins: {
+                                    title: {
+                                        display: true,
+                                        text: `${selectedMonth} 销售统计`
+                                    }
+                                }
+                            }
+                        });
+                    } catch (error) {
+                        console.error("Fetch error:", error);
+                    }
+                }
+        
+                // 订单管理相关函数
+                let allOrders = [];
+                const ordersPerPage = 10;
+                let currentOrdersPage = 1;
+        
+                async function fetchOrders() {
+                    try {
+                        const response = await fetch('http://127.0.0.1:5000/get_all_orders', {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        const data = await response.json();
+                        allOrders = data.orders;
+                        renderOrdersTable();
+                        renderOrdersPagination();
+                    } catch (error) {
+                        console.error("Fetch error:", error);
+                    }
+                }
+        
+                function renderOrdersTable() {
+                    const tableBody = document.getElementById('orders-table-body');
+                    tableBody.innerHTML = '';
+                    const startIndex = (currentOrdersPage - 1) * ordersPerPage;
+                    const endIndex = Math.min(startIndex + ordersPerPage, allOrders.length);
+                    const bookNames = {
+                        1: "红楼梦",
+                        2: "西游记",
+                        3: "三国演义",
+                        4: "水浒传",
+                        5: "围城"
+                    };
+        
+                    for (let i = startIndex; i < endIndex; i++) {
+                        const order = allOrders[i];
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${order.OrderID}</td>
+                            <td>${order.OrderTime}</td>
+                            <td>${order.OnePrice}</td>
+                            <td>${order.Number}</td>
+                            <td>${order.SumPrice}</td>
+                            <td>${order.Status}</td>
+                            <td>${bookNames[order.BookID] || order.BookID}</td>
+                            <td>${order.UserID}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    }
+                }
+        
+                function renderOrdersPagination() {
+                    const paginationElement = document.getElementById('orders-pagination');
+                    paginationElement.innerHTML = '';
+                    const pageCount = Math.ceil(allOrders.length / ordersPerPage);
+        
+                    // 上一页按钮
+                    const prevButton = document.createElement('button');
+                    prevButton.textContent = '上一页';
+                    prevButton.disabled = currentOrdersPage === 1;
+                    prevButton.onclick = () => {
+                        if (currentOrdersPage > 1) {
+                            currentOrdersPage--;
+                            renderOrdersTable();
+                            renderOrdersPagination();
+                        }
+                    };
+                    paginationElement.appendChild(prevButton);
+        
+                    // 页码按钮
+                    for (let i = 1; i <= pageCount; i++) {
+                        const button = document.createElement('button');
+                        button.textContent = i;
+                        button.className = i === currentOrdersPage ? 'active' : '';
+                        button.onclick = () => {
+                            currentOrdersPage = i;
+                            renderOrdersTable();
+                            renderOrdersPagination();
+                        };
+                        paginationElement.appendChild(button);
+                    }
+        
+                    // 下一页按钮
+                    const nextButton = document.createElement('button');
+                    nextButton.textContent = '下一页';
+                    nextButton.disabled = currentOrdersPage === pageCount || pageCount === 0;
+                    nextButton.onclick = () => {
+                        if (currentOrdersPage < pageCount) {
+                            currentOrdersPage++;
+                            renderOrdersTable();
+                            renderOrdersPagination();
+                        }
+                    };
+                    paginationElement.appendChild(nextButton);
+                }
+        
+                // 销售记录相关函数
+                let salesData = [];
+                const salesPerPage = 10;
+                let currentSalesPage = 1;
+        
+                async function fetchSales() {
+                    try {
+                        const response = await fetch('http://127.0.0.1:5000/get_all_sales', {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        const data = await response.json();
+                        salesData = data.sales;
+                        renderSalesTable();
+                        renderSalesPagination();
+                    } catch (error) {
+                        console.error("Fetch error:", error);
+                    }
+                }
+        
+                function renderSalesTable() {
+                    const tableBody = document.getElementById('sales-table-body');
+                    tableBody.innerHTML = '';
+                    const startIndex = (currentSalesPage - 1) * salesPerPage;
+                    const endIndex = Math.min(startIndex + salesPerPage, salesData.length);
+                    const bookNames = {
+                        1: "红楼梦",
+                        2: "西游记",
+                        3: "三国演义",
+                        4: "水浒传",
+                        5: "围城"
+                    };
+        
+                    salesData.slice(startIndex, endIndex).forEach(sale => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${sale.SaleID}</td>
+                            <td>${sale.OrderID}</td>
+                            <td>${bookNames[sale.BookID] || sale.BookID}</td>
+                            <td>${sale.UserID}</td>
+                            <td>${sale.OrderTime}</td>
+                            <td>${sale.OnePrice}</td>
+                            <td>${sale.Number}</td>
+                            <td>${sale.SumPrice}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                }
+        
+                function renderSalesPagination() {
+                    const paginationElement = document.getElementById('sales-pagination');
+                    paginationElement.innerHTML = '';
+                    const pageCount = Math.ceil(salesData.length / salesPerPage);
+        
+                    // 上一页按钮
+                    const prevButton = document.createElement('button');
+                    prevButton.textContent = '上一页';
+                    prevButton.disabled = currentSalesPage === 1;
+                    prevButton.onclick = () => {
+                        if (currentSalesPage > 1) {
+                            currentSalesPage--;
+                            renderSalesTable();
+                            renderSalesPagination();
+                        }
+                    };
+                    paginationElement.appendChild(prevButton);
+        
+                    // 页码按钮
+                    for (let i = 1; i <= pageCount; i++) {
+                        const button = document.createElement('button');
+                        button.textContent = i;
+                        button.className = i === currentSalesPage ? 'active' : '';
+                        button.onclick = () => {
+                            currentSalesPage = i;
+                            renderSalesTable();
+                            renderSalesPagination();
+                        };
+                        paginationElement.appendChild(button);
+                    }
+        
+                    // 下一页按钮
+                    const nextButton = document.createElement('button');
+                    nextButton.textContent = '下一页';
+                    nextButton.disabled = currentSalesPage === pageCount || pageCount === 0;
+                    nextButton.onclick = () => {
+                        if (currentSalesPage < pageCount) {
+                            currentSalesPage++;
+                            renderSalesTable();
+                            renderSalesPagination();
+                        }
+                    };
+                    paginationElement.appendChild(nextButton);
+                }
+        
+                // 退货记录相关函数
+                let returnOrdersData = [];
+                const returnsPerPage = 10;
+                let currentReturnsPage = 1;
+        
+                async function fetchReturnOrders() {
+                    try {
+                        const response = await fetch('http://127.0.0.1:5000/get_all_return_orders', {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        const data = await response.json();
+                        returnOrdersData = data.return_orders;
+                        renderReturnsTable();
+                        renderReturnsPagination();
+                    } catch (error) {
+                        console.error("Fetch error:", error);
+                    }
+                }
+        
+                function renderReturnsTable() {
+                    const tableBody = document.getElementById('returns-table-body');
+                    tableBody.innerHTML = '';
+                    const startIndex = (currentReturnsPage - 1) * returnsPerPage;
+                    const endIndex = Math.min(startIndex + returnsPerPage, returnOrdersData.length);
+                    const bookNames = {
+                        1: "红楼梦",
+                        2: "西游记",
+                        3: "三国演义",
+                        4: "水浒传",
+                        5: "围城"
+                    };
+        
+                    returnOrdersData.slice(startIndex, endIndex).forEach(order => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${order.ReturnID}</td>
+                            <td>${order.OrderID}</td>
+                            <td>${bookNames[order.BookID] || order.BookID}</td>
+                            <td>${order.UserID}</td>
+                            <td>${order.OrderTime}</td>
+                            <td>${order.OnePrice}</td>
+                            <td>${order.Number}</td>
+                            <td>${order.SumPrice}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                }
+        
+                function renderReturnsPagination() {
+                    const paginationElement = document.getElementById('returns-pagination');
+                    paginationElement.innerHTML = '';
+                    const pageCount = Math.ceil(returnOrdersData.length / returnsPerPage);
+        
+                    // 上一页按钮
+                    const prevButton = document.createElement('button');
+                    prevButton.textContent = '上一页';
+                    prevButton.disabled = currentReturnsPage === 1;
+                    prevButton.onclick = () => {
+                        if (currentReturnsPage > 1) {
+                            currentReturnsPage--;
+                            renderReturnsTable();
+                            renderReturnsPagination();
+                        }
+                    };
+                    paginationElement.appendChild(prevButton);
+        
+                    // 页码按钮
+                    for (let i = 1; i <= pageCount; i++) {
+                        const button = document.createElement('button');
+                        button.textContent = i;
+                        button.className = i === currentReturnsPage ? 'active' : '';
+                        button.onclick = () => {
+                            currentReturnsPage = i;
+                            renderReturnsTable();
+                            renderReturnsPagination();
+                        };
+                        paginationElement.appendChild(button);
+                    }
+        
+                    // 下一页按钮
+                    const nextButton = document.createElement('button');
+                    nextButton.textContent = '下一页';
+                    nextButton.disabled = currentReturnsPage === pageCount || pageCount === 0;
+                    nextButton.onclick = () => {
+                        if (currentReturnsPage < pageCount) {
+                            currentReturnsPage++;
+                            renderReturnsTable();
+                            renderReturnsPagination();
+                        }
+                    };
+                    paginationElement.appendChild(nextButton);
+                }
+        
+                // 库存信息相关函数
+                async function fetchSuppliers() {
+                    try {
+                        const response = await fetch('http://127.0.0.1:5000/get_all_suppliers', {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            console.error(`HTTP error! status: ${response.status}`);
+                            return;
+                        }
+                        const data = await response.json();
+                        const suppliersTableBody = document.getElementById('suppliers-table-body');
+                        suppliersTableBody.innerHTML = '';
+                        data.suppliers.forEach(supplier => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${supplier.SupplierID}</td>
+                                <td>${supplier.SupplyName}</td>
+                                <td>${supplier.BookID}</td>
+                                <td>${supplier.BookName}</td>
+                                <td>${supplier.S_BookPrice}</td>
+                            `;
+                            suppliersTableBody.appendChild(row);
+                        });
+                    } catch (error) {
+                        console.error("Fetch error:", error);
+                    }
+                }
+        
+                async function fetchInventory() {
+                    try {
+                        const response = await fetch('http://127.0.0.1:5000/get_all_inventory', {
+                            method: 'GET'
+                        });
+                        if (!response.ok) {
+                            console.error(`HTTP error! status: ${response.status}`);
+                            return;
+                        }
+                        const data = await response.json();
+                        const inventoryTableBody = document.getElementById('inventory-table-body');
+                        inventoryTableBody.innerHTML = '';
+                        data.inventory.forEach(item => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${item.InventID}</td>
+                                <td>${item.BookName}</td>
+                                <td>${item.InNumber}</td>
+                                <td>${item.InPrice}</td>
+                                <td>${item.InTotPrice}</td>
+                                <td>${item.InTime}</td>
+                                <td>${item.SupplierName}</td>
+                            `;
+                            inventoryTableBody.appendChild(row);
+                        });
+                    } catch (error) {
+                        console.error("Fetch error:", error);
+                    }
+                }
+        
+                function logout() {
+                    window.location.href = '../login.html';
+                }
+        
+                // 初始化显示进货管理页面
+                showContent('purchase');
+            </script>
+        </body>
+        </html>

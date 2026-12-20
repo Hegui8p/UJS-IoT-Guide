@@ -1,0 +1,25 @@
+build/cc2431/app.c:149: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:151: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:153: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:155: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:157: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:159: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:163: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:165: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:965: warning 126: unreachable code
+strncpyz prevented buffer overrun!
+strncpyz prevented buffer overrun!
+strncpyz prevented buffer overrun!
+build/cc2431/app.c:2099: warning 126: unreachable code
+build/cc2431/app.c:2099: warning 126: unreachable code
+build/cc2431/app.c:2101: warning 126: unreachable code
+build/cc2431/app.c:2101: warning 126: unreachable code
+build/cc2431/app.c:2101: warning 126: unreachable code
+build/cc2431/app.c:2453: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:2521: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:2558: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:2919: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:2963: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:2988: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3035: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3067: warning 166: useless declaration (possible use of keyword as variable name)

@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/ask",
+    "pages/Registerpage",
+    "pages/Loginpage",
+    "pages/Login",
+    "pages/my",
+    "pages/result"
+  ]
+}

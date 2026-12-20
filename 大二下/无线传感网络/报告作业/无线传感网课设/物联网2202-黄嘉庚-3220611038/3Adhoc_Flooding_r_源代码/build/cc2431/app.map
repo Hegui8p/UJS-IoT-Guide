@@ -1,0 +1,499 @@
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+CABS                               0000   0000 =      0. bytes (ABS,CON,CODE)
+
+      Value  Global
+   --------  --------------------------------
+  0C:0000    l_CABS
+  0C:0000    l_GSINIT
+  0C:0000    l_GSINIT1
+  0C:0000    l_GSINIT5
+  0C:0000    l_IABS
+  0C:0000    l_ISEG
+  0C:0000    l_PSEG
+  0C:0000    l_REG_BANK_1
+  0C:0000    l_REG_BANK_2
+  0C:0000    l_REG_BANK_3
+  0C:0000    l_RSEG
+  0C:0000    l_XABS
+  0C:0000    l__CODE
+  0C:0000    s_BSEG
+  0C:0000    s_CABS
+  0C:0000    s_DSEG
+  0C:0000    s_HOME
+  0C:0000    s_IABS
+  0C:0000    s_ISEG
+  0C:0000    s_REG_BANK_0
+  0C:0000    s_XABS
+  0C:0001    l_BIT_BANK
+  0C:0002    l_BSEG_BYTES
+  0C:0003    l_GSFINAL
+  0C:0003    l_GSINIT0
+  0C:0006    l_OSEG
+  0C:0008    l_REG_BANK_0
+  0C:0008    s_REG_BANK_1
+  0C:000A    l_GSINIT2
+  0C:000B    l_BSEG
+  0C:0010    s_REG_BANK_2
+  0C:0018    s_REG_BANK_3
+  0C:001A    l_CONST
+  0C:0020    s_BSEG_BYTES
+  0C:0020    s__CODE
+  0C:0022    l_GSINIT3
+  0C:0022    s_BIT_BANK
+  0C:0029    s_OSEG
+  0C:002A    l_GSINIT4
+  0C:002F    s_RSEG
+  0C:002F    s_SSEG
+  0C:004E    l_XINIT
+  0C:004E    l_XISEG
+  0C:0080    l_DSEG
+  0C:008B    l_HOME
+  0C:008B    s_GSINIT0
+  0C:008E    s_GSINIT1
+  0C:008E    s_GSINIT2
+  0C:0098    s_GSINIT3
+  0C:00BA    s_GSINIT4
+  0C:00D1    l_SSEG
+  0C:00E4    s_GSFINAL
+  0C:00E4    s_GSINIT
+  0C:00E4    s_GSINIT5
+  0C:00E7    s_CSEG
+  0C:0100    l_IRAM
+  0C:07D2    l_XSEG
+  0C:4349    l_CSEG
+  0C:4430    s_CONST
+  0C:444A    s_XINIT
+  0C:E000    s_PSEG
+  0C:E000    s_XSEG
+  0C:E7D2    s_XISEG
+
+
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+.  .ABS.                           0000   0000 =      0. bytes (ABS,CON)
+
+      Value  Global
+   --------  --------------------------------
+     0086    _U0CSR
+     0087    _P0_7
+     0089    _P0IFG
+     0089    _RFERRIF
+     008A    _P1IFG
+     008B    _P2IFG
+     008B    _URX0IF
+     008F    _URX1IF
+     0090    _P1_0
+     0091    _P1_1
+     0091    _RFIM
+     0092    _P1_2
+     0093    _P1_3
+     0094    _P1_4
+     009A    _IEN2
+     009B    _S1CON
+     00A0    __XPAGE
+     00A8    _RFERRIE
+     00AA    _URX0IE
+     00AB    _URX1IE
+     00AF    _EA
+     00B4    _ADCCON1
+     00B5    _ADCCON2
+     00B9    _T1IE
+     00BA    _ADCL
+     00BB    _ADCH
+     00BB    _T3IE
+     00BE    _SLEEP
+     00C1    _U0BUF
+     00C2    _U0BAUD
+     00C3    _T3IF
+     00C4    _U0UCR
+     00C5    _P0IF
+     00C5    _U0GCR
+     00C6    _CLKCON
+     00CA    _T3CNT
+     00CB    _T3CTL
+     00CC    _T3CCTL0
+     00CD    _T3CC0
+     00CE    _T3CCTL1
+     00CF    _T3CC1
+     00D8    _TIMIF
+     00D9    _RFD
+     00D9    _T3CH0IF
+     00DA    _T1CC0L
+     00DB    _T1CC0H
+     00E1    _RFST
+     00E2    _T1CNTL
+     00E3    _T1CNTH
+     00E4    _T1CTL
+     00E5    _T1CCTL0
+     00E6    _T1CCTL1
+     00E7    _T1CCTL2
+     00E8    _P2IF
+     00E9    _RFIF
+     00E9    _UTX0IF
+     00EA    _UTX1IF
+     00EB    _P1IF
+     00F1    _PERCFG
+     00F2    _ADCCFG
+     00F3    _P0SEL
+     00F4    _P1SEL
+     00F5    _B_5
+     00F6    _B_6
+     00F7    _B_7
+     00F8    _U1CSR
+     00F9    _U1DBUF
+     00FA    _U1BAUD
+     00FB    _U1UCR
+     00FC    _U1GCR
+     00FD    _P0_DIR
+     00FE    _P1_DIR
+
+
+
+
+
+
+
+
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+DSEG                               0000   0080 =    128. bytes (REL,CON)
+
+      Value  Global
+   --------  --------------------------------
+     001F    _bp
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+OSEG                               0029   0006 =      6. bytes (REL,OVR)
+
+      Value  Global
+   --------  --------------------------------
+     0029    _RFID_ControlM__UARTSend_sloc0_1_0
+     0029    _SCSuartDBGM__SCSuartDBG__UARTSend_sloc0_1_0
+     0029    _memcpy_sloc0_1_0
+     002B    _RFID_ControlM__UARTSend_sloc1_1_0
+     002B    _SCSuartDBGM__SCSuartDBG__UARTSend_sloc1_1_0
+     002C    _memcpy_sloc1_1_0
+
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+SSEG                               002F   00D1 =    209. bytes (REL,OVR)
+
+      Value  Global
+   --------  --------------------------------
+     002F    __start__stack
+
+
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+XSEG                               E000   07D2 =   2002. bytes (REL,CON,XDATA)
+
+      Value  Global
+   --------  --------------------------------
+  0D:E000    _SchedulerBasicP__m_head
+  0D:E001    _SchedulerBasicP__m_tail
+  0D:E002    _SchedulerBasicP__m_next
+  0D:E019    _Adhoc_APPM__RF_MSG
+  0D:E049    _Adhoc_APPM__Serial_MSG
+  0D:E079    _Adhoc_APPM__combine
+  0D:E07B    _Adhoc_APPM__Raw_Temp
+  0D:E07D    _SCS_VTimerP__0__mInterval
+  0D:E07E    _SCS_VTimerP__0__queue_head
+  0D:E07F    _SCS_VTimerP__0__queue_tail
+  0D:E080    _SCS_VTimerP__0__queue_size
+  0D:E081    _SCS_VTimerP__0__queue
+  0D:E086    _SCS_VTimerP__0__mTimerList
+  0D:E0B3    _FloodingM__SendMsg
+  0D:E0E3    _FloodingM__RecvMsg
+  0D:E113    _FloodingM__ForwardMsg
+  0D:E203    _FloodingM__NWKF
+  0D:E21F    _FloodingM__Next_Addr
+  0D:E221    _FloodingM__Forward_Buff_Index
+  0D:E222    _FloodingM__RTable_Index
+  0D:E223    _FloodingM__mySequence
+  0D:E224    _FloodingM__RTable
+  0D:E288    _RandomC__RSeq
+  0D:E289    _RandomC__Rseed
+  0D:E28B    _RandomC__randValue16
+  0D:E28D    _CC2430ActiveMessageM__RF_Status
+  0D:E28E    _CC2430ActiveMessageM__MAC_Seq
+  0D:E28F    _CC2430ActiveMessageM__NumReTX
+  0D:E290    _CC2430ActiveMessageM__AckEnable
+  0D:E291    _CC2430ActiveMessageM__TX_Ready_Msg
+  0D:E294    _HAL_CC2430ControlM__transmitPacketPtr
+  0D:E297    _HAL_CC2430ControlM__transmitPacket
+  0D:E317    _HAL_CC2430ControlM__receivedPacket
+  0D:E397    _HAL_CC2430ControlM__currentPower
+  0D:E398    _HAL_CC2430ControlM__currentChannel
+  0D:E399    _HAL_CC2430ControlM__SendDoneError
+  0D:E39A    _HAL_CC2430ControlM__transmitInProgress
+  0D:E39B    _HAL_CC2430ControlM__WaitACK_Flag
+  0D:E39C    _BusyWaitMicroC__MicroValue_
+  0D:E39D    _SCSuartDBGM__str_buff
+  0D:E41C    _AMQueueImplP__0__queue
+  0D:E41F    _SensirionSht11P__0__SHT_Status
+  0D:E420    _SensirionSht11P__0__sht11_temp
+  0D:E422    _SensirionSht11P__0__sht11_humi
+  0D:E424    _SensirionSht11P__0__ShtDBG
+  0D:E464    _SensirionSht11P__0__CountforDelay
+  0D:E465    _SensirionSht11P__0__SHT_Mode
+  0D:E466    _SensirionSht11P__0__CounterStopFlag
+  0D:E467    _AdcP__references
+  0D:E469    _AdcP__resolutions
+  0D:E46B    _AdcP__inputs
+  0D:E46D    _AdcP__inUse
+  0D:E46F    _AdcP__counter
+  0D:E470    _AdcP__lastId
+  0D:E471    _AdcP__value
+  0D:E473    _SerialActiveMessageP__0__NowReceiving
+  0D:E474    _SerialActiveMessageP__0__Rindex
+  0D:E475    _SerialActiveMessageP__0__Escape_Flag
+  0D:E476    _SerialActiveMessageP__0__RecvBuff
+  0D:E4F5    _SerialActiveMessageP__0__RecvAckType
+  0D:E4F6    _SerialActiveMessageP__0__SendBuff
+  0D:E575    _SerialActiveMessageP__0__SendProcessing
+  0D:E576    _SerialActiveMessageP__0__UartRecvMessag
+  0D:E5A6    _RFID_ControlM__str_buff
+  0D:E626    _RFID_ControlM__RFID_State
+  0D:E627    _RFID_ControlM__RFID_Write_Buff
+  0D:E647    _RFID_ControlM__RFID_Write_Buff_Size
+  0D:E648    _RFID_ControlM__RecvBuff_From_RFID
+  0D:E668    _RFID_ControlM__RBuff_Index
+  0D:E669    _RFID_ControlM__CheckSum_Index
+  0D:E6DA    _SCSuartDBGM__SCSuartDBG__UARTSend_PARM_2
+  0D:E6E4    _SCS_VTimerP__0__startTimer_PARM_2
+  0D:E6E8    _SCS_VTimerP__0__startTimer_PARM_3
+  0D:E6F0    _RFID_ControlM__UARTSend_PARM_2
+  0D:E6FF    _Adhoc_APPM__calc_SHT__PARM_2
+  0D:E708    _CC2430ActiveMessageM__AMSend__send_PARM_2
+  0D:E70A    _CC2430ActiveMessageM__AMSend__send_PARM_3
+  0D:E70D    _CC2430ActiveMessageM__AMSend__send_PARM_4
+  0D:E710    _AMQueueImplP__0__AMSend__sendDone_PARM_2
+  0D:E715    _CC2430ActiveMessageM__Packet__getPayload_PARM_2
+  0D:E75C    _AMQueueEntryP__0__AMSend__send_PARM_2
+  0D:E75F    _AMQueueEntryP__0__AMSend__send_PARM_3
+  0D:E766    _SerialActiveMessageP__0__AMSend__send_PARM_2
+  0D:E768    _SerialActiveMessageP__0__AMSend__send_PARM_3
+  0D:E76B    _SerialActiveMessageP__0__AMSend__send_PARM_4
+  0D:E77A    _crcByte_PARM_2
+  0D:E77D    _AdcP__AdcControl__enable_PARM_2
+  0D:E77E    _AdcP__AdcControl__enable_PARM_3
+  0D:E77F    _AdcP__AdcControl__enable_PARM_4
+  0D:E78F    __divuint_PARM_2
+  0D:E795    _memcpy_PARM_2
+  0D:E798    _memcpy_PARM_3
+  0D:E79D    __gptrput_PARM_2
+  0D:E79E    __mulint_PARM_2
+  0D:E7A0    __moduint_PARM_2
+  0D:E7A5    _vsprintf_PARM_2
+  0D:E7A8    _vsprintf_PARM_3
+  0D:E7BC    __print_format_PARM_2
+  0D:E7BF    __print_format_PARM_3
+  0D:E7C2    __print_format_PARM_4
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+XISEG                              E7D2   004E =     78. bytes (REL,CON,XDATA)
+
+      Value  Global
+   --------  --------------------------------
+  0D:E7D2    _TOS_NODE_ID
+  0D:E7D4    _Adhoc_APPM___data
+  0D:E7D9    _Adhoc_APPM__recv_num
+  0D:E7DA    _Adhoc_APPM__i
+  0D:E7DC    _Adhoc_APPM__mySeq
+  0D:E7DE    _Adhoc_APPM__myTemp
+  0D:E7E0    _Adhoc_APPM__myHumi
+  0D:E7E2    _Adhoc_APPM__myPhoto
+  0D:E7E4    _SCSuartDBGM__state
+  0D:E7E5    _SCSuartDBGM__buff_start
+  0D:E7E7    _SCSuartDBGM__buff_end
+  0D:E7E9    _AMQueueImplP__0__current
+  0D:E7EA    _RFID_ControlM__state
+  0D:E7EB    _RFID_ControlM__buff_start
+  0D:E7ED    _RFID_ControlM__buff_end
+  0D:E7EF    _RFID_ControlM__GetID14443
+  0D:E7F4    _RFID_ControlM__StartComm15693
+  0D:E7FD    _RFID_ControlM__GetID15693
+  0D:E808    _RFID_ControlM__ReadData15693
+  0D:E814    _RFID_ControlM__SetMemoryAsscess
+  0D:E81E    _RFID_ControlM__RFID_CardType
+  0D:E81F    _RFID_ControlM__UID15693Index
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+HOME                               0000   008B =    139. bytes (REL,CON,CODE)
+
+      Value  Global
+   --------  --------------------------------
+  0C:0086    __sdcc_program_startup
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+GSINIT0                            008B   0003 =      3. bytes (REL,CON,CODE)
+
+      Value  Global
+   --------  --------------------------------
+  0C:008B    __sdcc_gsinit_startup
+
+
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+GSINIT3                            0098   0022 =     34. bytes (REL,CON,CODE)
+
+      Value  Global
+   --------  --------------------------------
+  0C:0098    __mcs51_genXINIT
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+GSINIT4                            00BA   002A =     42. bytes (REL,CON,CODE)
+
+      Value  Global
+   --------  --------------------------------
+  0C:00BA    __mcs51_genRAMCLEAR
+  0C:00C0    __mcs51_genXRAMCLEAR
+
+
+
+
+Hexadecimal
+
+Area                               Addr   Size   Decimal Bytes (Attributes)
+--------------------------------   ----   ----   ------- ----- ------------
+CSEG                               00E7   4349 =  17225. bytes (REL,CON,CODE)
+
+      Value  Global
+   --------  --------------------------------
+  0C:00E7    _main
+  0C:2C2C    ___vector_9
+  0C:2CA6    ___vector_0
+  0C:2CCD    ___vector_16
+  0C:2D73    ___vector_2
+  0C:2F5E    ___vector_7
+  0C:3024    ___vector_3
+  0C:33B1    ___vector_14
+  0C:3461    ___vector_11
+  0C:34B9    ___vector_13
+  0C:34C5    ___vector_15
+  0C:354C    ___vector_6
+  0C:3555    ___vector_1
+  0C:35D5    ___fssub
+  0C:35E0    __divuint
+  0C:367A    ___fsmul
+  0C:371D    fsgetargs
+  0C:374B    fs_normalize_a
+  0C:3774    _memcpy
+  0C:37EA    ___fsgt
+  0C:381A    __gptrput
+  0C:3833    ___fslt
+  0C:3863    __mulint
+  0C:3883    __moduint
+  0C:3930    ___fsadd
+  0C:3933    fsadd_direct_entry
+  0C:3989    fs_compare_uint32
+  0C:39A7    fs_check_negative_zeros
+  0C:3A2B    _vsprintf
+  0C:3A8C    _sprintf
+  0C:3AE9    ___uint2fs
+  0C:3AF5    ___fs2uint
+  0C:3B00    fs_round_and_return
+  0C:3B18    fs_zerocheck_return
+  0C:3B21    fs_return_zero
+  0C:3B29    fs_direct_return
+  0C:3B37    fs_return_inf
+  0C:3B44    fs_return_nan
+  0C:3C30    __print_format
+  0C:434F    fs_swap_a_b
+  0C:4369    _strlen
+  0C:4381    __gptrget
+  0C:439D    ___ulong2fs
+  0C:43A6    ulong2fs_doit
+  0C:43B0    fs_rshift_a
+  0C:43F3    __sdcc_external_startup
+  0C:43F7    ___fs2ulong
+  0C:43F9    fs2ulong_begin
+  0C:441E    fsgetarg
+
+
+ASxxxx Linker V01.75 + NoICE + SDCC Feb 1999,  page 1.
+
+Files Linked      [ module(s) ]
+
+build/cc2431/app.rel
+
+Libraries Linked            [   object  file   ]
+
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [           _fssub ]
+c:\Program Files\SDCC\bin\..\lib\large/libint.lib    [         _divuint ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [           _fsmul ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [      _fsget2args ]
+c:\Program Files\SDCC\bin\..\lib\large/mcs51.lib    [     crtclear.rel ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [     _fsnormalize ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [          _memcpy ]
+c:\Program Files\SDCC\bin\..\lib\large/mcs51.lib    [     crtxinit.rel ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [            _fsgt ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [         _gptrput ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [            _fslt ]
+c:\Program Files\SDCC\bin\..\lib\large/libint.lib    [          _mulint ]
+c:\Program Files\SDCC\bin\..\lib\large/libint.lib    [         _moduint ]
+c:\Program Files\SDCC\bin\..\lib\large/mcs51.lib    [    crtxclear.rel ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [           _fsadd ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [           _fscmp ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [          sprintf ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [         _uint2fs ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [         _fs2uint ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [              _bp ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [     _fsreturnval ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [     printf_large ]
+c:\Program Files\SDCC\bin\..\lib\large/mcs51.lib    [   crtpagesfr.rel ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [      _fsswapargs ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [          _strlen ]
+c:\Program Files\SDCC\bin\..\lib\large/mcs51.lib    [     crtstart.rel ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [         _gptrget ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [        _ulong2fs ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [        _fsrshift ]
+c:\Program Files\SDCC\bin\..\lib\large/libsdcc.lib    [         _startup ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [        _fs2ulong ]
+c:\Program Files\SDCC\bin\..\lib\large/libfloat.lib    [       _fsget1arg ]
+
+ASxxxx Linker V01.75 + NoICE + SDCC Feb 1999,  page 2.
+
+User Base Address Definitions
+
+HOME = 0x0000
+XSEG = 0xe000
+PSEG = 0xe000
+ISEG = 0x0000
+BSEG = 0x0000
+
+

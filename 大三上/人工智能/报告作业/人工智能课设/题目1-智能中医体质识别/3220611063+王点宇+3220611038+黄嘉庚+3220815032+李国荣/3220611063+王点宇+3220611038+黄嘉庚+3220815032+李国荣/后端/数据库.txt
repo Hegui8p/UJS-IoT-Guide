@@ -1,0 +1,101 @@
+-- 创建数据库
+CREATE DATABASE zy;
+
+-- 使用该数据库
+USE zy;
+
+-- 创建 user_answers 表，用于存储用户的问题答案，添加 user_id 字段区分不同用户
+CREATE TABLE IF NOT EXISTS user_answers (
+                                            id INT AUTO_INCREMENT PRIMARY KEY,
+                                            user_id INT NOT NULL,
+                                            question VARCHAR(255) NOT NULL,
+                                            answer VARCHAR(255) NOT NULL,
+                                            questionid INT,
+                                            FOREIGN KEY (user_id) REFERENCES users(id),
+                                            FOREIGN KEY (questionid) REFERENCES questions(questionid)
+);
+
+-- 创建 users 表，用于存储用户信息
+CREATE TABLE users (
+                       id INT AUTO_INCREMENT PRIMARY KEY,
+                       username VARCHAR(255) NOT NULL UNIQUE
+);
+
+-- 创建 constitutions 表，用于存储体质相关规则、描述和调养方式
+CREATE TABLE constitutions (
+                               id INT AUTO_INCREMENT PRIMARY KEY,
+                               constitution VARCHAR(50) NOT NULL,
+                               rule TEXT NOT NULL,  -- 这里存储 Python 的 lambda 表达式字符串
+                               description TEXT NOT NULL,
+                               adjustment TEXT NOT NULL
+);
+
+-- 创建 constitution_results 表，用于存储体质判断结果，添加 user_id 字段关联用户
+CREATE TABLE constitution_results (
+                                      id INT AUTO_INCREMENT PRIMARY KEY,
+                                      user_id INT NOT NULL,
+                                      constitution VARCHAR(50) NOT NULL,
+                                      description TEXT NOT NULL,
+                                      adjustment TEXT NOT NULL,
+                                      judgment_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                      FOREIGN KEY (user_id) REFERENCES users(id)
+
+);
+
+INSERT INTO users (username) VALUES ('张三'), ('李四');
+
+
+INSERT INTO user_answers (user_id, question, answer) VALUES
+                                                         (1, '容易失眠吗', '没有'),
+                                                         (1, '容易忘事(健忘)吗', '没有');
+
+
+-- 给 users 表添加 password 和 gender 字段
+ALTER TABLE users
+    ADD COLUMN password VARCHAR(255) NOT NULL,
+    ADD COLUMN gender ENUM('男', '女', '其他') NOT NULL;
+
+
+-- 创建 questions 表，用于存储64个问题以及对应的五个回答选项
+CREATE TABLE questions (
+                           id INT AUTO_INCREMENT PRIMARY KEY,
+                           question_text VARCHAR(255) NOT NULL,
+                           answer_option1 VARCHAR(255) NOT NULL,
+                           answer_option2 VARCHAR(255) NOT NULL,
+                           answer_option3 VARCHAR(255) NOT NULL,
+                           answer_option4 VARCHAR(255) NOT NULL,
+                           answer_option5 VARCHAR(255) NOT NULL
+);
+ALTER TABLE questions
+    CHANGE COLUMN id questionid INT NOT NULL AUTO_INCREMENT;
+
+-- 插入64个问题及对应的回答选项示例数据，这里简单设置通用回答选项，你可按需修改
+INSERT INTO questions (question_text, answer_option1, answer_option2, answer_option3, answer_option4, answer_option5) VALUES
+                                                                                                       ('口唇的颜色比一般人红吗', '总是', '经常', '偶尔', '很少', '没有'),
+                                                                                                                          ('容易便秘或大便干燥吗', '总是', '经常', '偶尔', '很少', '没有');
+
+
+
+
+
+CREATE TRIGGER before_insert_user_answers
+    BEFORE INSERT ON user_answers
+    FOR EACH ROW
+BEGIN
+    DECLARE matched_question_text VARCHAR(255);
+
+    SELECT question_text INTO matched_question_text
+    FROM questions
+    WHERE questionid = NEW.questionid;
+
+    SET NEW.question = matched_question_text;
+END
+
+
+
+
+
+INSERT INTO user_answers (user_id, questionid, answer)
+VALUES (1, 64, '1');  -- 只插入必要的字段
+
+DELETE FROM user_answers;

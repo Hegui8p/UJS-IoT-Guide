@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录页面</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+   .login-container {
+            background-color: #fff;
+            padding: 40px; /* 增加内边距 */
+            border-radius: 20px; /* 增大圆角 */
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); /* 增大阴影 */
+            text-align: center;
+            width: 400px; /* 增大容器宽度 */
+        }
+
+        input {
+            display: block;
+            width: 300px; /* 增大输入框宽度 */
+            margin: 20px auto; /* 增大外边距 */
+            padding: 15px; /* 增大内边距 */
+            border: 1px solid #ccc;
+            border-radius: 10px; /* 增大圆角 */
+            font-size: 16px; /* 增大字体大小 */
+        }
+
+        button {
+            padding: 15px 30px; /* 增大按钮内边距 */
+            background-color: #007AFF;
+            color: #fff;
+            border: none;
+            border-radius: 10px; /* 增大圆角 */
+            cursor: pointer;
+            font-size: 16px; /* 增大字体大小 */
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        h2 {
+            font-size: 24px; /* 增大标题字体大小 */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>用户登录</h2>
+        <input type="text" id="username" placeholder="用户名">
+        <input type="password" id="password" placeholder="密码">
+        <button onclick="login()">登录</button>
+    </div>
+
+    <script>
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            try {
+                const url = `http://127.0.0.1:5000/login?username=${username}&password=${password}`;
+                const response = await fetch(url, {
+                    method: 'GET'
+                });
+                // 检查响应状态码
+                if (!response.ok) {
+                    console.error(`HTTP error! status: ${response.status}`);
+                    if (response.status === 401) {
+                        alert("未授权，请检查用户名和密码");
+                    } else if (response.status === 403) {
+                        alert("禁止访问");
+                    } else if (response.status === 404) {
+                        alert("未找到请求资源");
+                    } else if (response.status === 500) {
+                        alert("服务器内部错误，请稍后重试");
+                    } else {
+                        alert("请求失败，请检查网络或联系管理员");
+                    }
+                    return;
+                }
+                const data = await response.json();
+                if (data.message === "Logged in successfully.") {
+                    // 存储用户信息，可使用 localStorage 或 sessionStorage
+                    localStorage.setItem('user_id', data.user_id);
+                    localStorage.setItem('role', data.role);
+                    // 根据角色跳转到不同页面
+                    if (data.role === 'Admin') {
+                        window.location.href = './h/admin.html';
+                    } else if (data.role === 'Customer') {
+                        window.location.href = './h/customer.html';
+                    } else {
+                        alert("未知的用户角色，请联系管理员");
+                    }
+                } else if (data.message === "Invalid username or password.") {
+                    alert("用户名或密码错误，请重新输入");
+                } else {
+                    alert("登录出现未知错误，请稍后重试");
+                }
+            } catch (error) {
+                console.error("Fetch error:", error);
+                if (error.message.includes("NetworkError")) {
+                    alert("网络错误，请检查网络连接");
+                } else if (error.message.includes("Failed to fetch")) {
+                    alert("无法连接到服务器，请检查服务器是否运行");
+                } else {
+                    alert("登录出现错误，请稍后重试");
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

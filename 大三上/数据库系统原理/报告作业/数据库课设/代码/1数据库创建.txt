@@ -1,0 +1,271 @@
+show databases ;
+
+USE DATABASE_DESIGN;
+CREATE DATABASE DATABASE_DESIGN;
+CREATE TABLE test(
+    SNO CHAR(5),
+    SNAME CHAR(5)
+);
+ALTER USER 'root'@'localhost' IDENTIFIED BY '041129hjg';
+
+-- 用户表
+CREATE TABLE User (
+                      UserID INT PRIMARY KEY AUTO_INCREMENT,
+                      UserName VARCHAR(255) NOT NULL,
+                      Password VARCHAR(255) NOT NULL,
+                      Role VARCHAR(50) NOT NULL,
+                      CreateTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 订单表
+CREATE TABLE `Order` (
+                         OrderID INT PRIMARY KEY AUTO_INCREMENT,
+                         OrderTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                         OnePrice DECIMAL(10, 2) NOT NULL,
+                         Number INT NOT NULL,
+                         SumPrice DECIMAL(10, 2) NOT NULL,
+                         Status VARCHAR(50) NOT NULL,
+                         BookID INT,
+                         UserID INT,
+                         FOREIGN KEY (BookID) REFERENCES Book(BookID),
+                         FOREIGN KEY (UserID) REFERENCES User(UserID)
+);
+
+-- 图书表
+CREATE TABLE Book (
+                      BookID INT PRIMARY KEY AUTO_INCREMENT,
+                      BookName VARCHAR(255) NOT NULL,
+                      BookPrice DECIMAL(10, 2) NOT NULL,
+                      Author VARCHAR(255) NOT NULL,
+                      Publisher VARCHAR(255) NOT NULL,
+                      BookNumber INT NOT NULL
+);
+
+-- 进货库
+CREATE TABLE Inventory (
+                           InventID INT PRIMARY KEY AUTO_INCREMENT,
+                           InTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                           InNumber INT NOT NULL,
+                           InPrice DECIMAL(10, 2) NOT NULL,
+                           InTotPrice DECIMAL(10, 2) NOT NULL,
+                           BookID INT,
+                           FOREIGN KEY (BookID) REFERENCES Book(BookID)
+);
+ALTER TABLE Inventory
+    ADD SupplierName VARCHAR(255);
+ALTER TABLE Inventory
+    ADD BookName VARCHAR(255);
+
+-- 供应商表
+CREATE TABLE Supplier (
+                          SupplierID INT PRIMARY KEY AUTO_INCREMENT,
+                          BookID INT,
+                          BookName VARCHAR(255) NOT NULL,
+                          SupplyName VARCHAR(255) NOT NULL,
+                          S_BookPrice DECIMAL(10, 2) NOT NULL,
+                          FOREIGN KEY (BookID) REFERENCES Book(BookID)
+);
+-- 如果SupplierID是自增长的，先把它临时修改，让它不是自增长的
+ALTER TABLE Supplier
+    MODIFY SupplierID INT NOT NULL;  -- 现在，SupplierID 不是自增长的
+
+-- 删除现有主键约束
+ALTER TABLE Supplier
+    DROP PRIMARY KEY;
+
+-- 添加新的组合主键
+ALTER TABLE Supplier
+    ADD PRIMARY KEY (SupplierID, BookID);
+
+-- 如果需要，可以再将 SupplierID 重新设置为自增长
+ALTER TABLE Supplier
+    MODIFY SupplierID INT NOT NULL AUTO_INCREMENT;
+
+-- 退货库
+CREATE TABLE Return_order (
+                        ReturnID INT PRIMARY KEY AUTO_INCREMENT,
+                        OrderTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        OnePrice DECIMAL(10, 2) NOT NULL,
+                        Number INT NOT NULL,
+                        SumPrice DECIMAL(10, 2) NOT NULL,
+                        UserID INT,
+                        BookID INT,
+                        OrderID INT,
+                        FOREIGN KEY (BookID) REFERENCES Book(BookID),
+                        FOREIGN KEY (UserID) REFERENCES User(UserID),
+                        FOREIGN KEY (OrderID) REFERENCES `Order`(OrderID)
+);
+
+-- 销售库
+CREATE TABLE Sale (
+                      SaleID INT PRIMARY KEY AUTO_INCREMENT,
+                      OrderTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                      OnePrice DECIMAL(10, 2) NOT NULL,
+                      Number INT NOT NULL,
+                      SumPrice DECIMAL(10, 2) NOT NULL,
+                      BookID INT,
+                      UserID INT,
+                      OrderID INT,
+                      FOREIGN KEY (BookID) REFERENCES Book(BookID),
+                      FOREIGN KEY (UserID) REFERENCES User(UserID),
+                      FOREIGN KEY (OrderID) REFERENCES `Order`(OrderID)
+);
+CREATE VIEW MonthlySalesReport AS
+SELECT
+    DATE_FORMAT(s.OrderTime, '%Y-%m') AS SaleMonth,  -- 按月格式化销售时间
+    SUM(s.SumPrice) AS TotalSalesAmount,             -- 每月销售总额
+    SUM(s.Number) AS TotalSalesVolume,                -- 每月销售总量
+    b.BookID,                                         -- 书籍 ID
+    b.BookName,                                       -- 书籍名称
+    SUM(s.Number) AS TotalBooksSold,                 -- 每本书的销售总量
+    SUM(s.SumPrice) AS TotalBookSales,               -- 每本书的销售总额
+    ROW_NUMBER() OVER (PARTITION BY DATE_FORMAT(s.OrderTime, '%Y-%m') ORDER BY SUM(s.SumPrice) DESC) AS SalesRank  -- 销售排名
+FROM
+    Sale s
+        JOIN
+    Book b ON s.BookID = b.BookID                     -- 连接 Sale 表和 Book 表
+GROUP BY
+    SaleMonth, b.BookID                               -- 按月和书籍 ID 分组
+ORDER BY
+    SaleMonth, TotalBookSales DESC;                   -- 按月和销售总额降序排列
+
+
+
+CREATE TRIGGER SetDefaultStatus
+    BEFORE INSERT ON `Order`
+    FOR EACH ROW
+BEGIN
+    SET NEW.Status = '已付款';
+END;
+
+CREATE TRIGGER UpdateBookInventoryAfterInsertOrder
+    AFTER INSERT ON `Order`
+    FOR EACH ROW
+BEGIN
+    UPDATE Book
+    SET BookNumber = BookNumber - NEW.Number
+    WHERE BookID = NEW.BookID;
+END;
+
+CREATE TRIGGER trg_auto_insert_sale_after_order
+    AFTER INSERT ON `Order`
+    FOR EACH ROW
+BEGIN
+    INSERT INTO Sale (OrderTime, OnePrice, Number, SumPrice, BookID, UserID, OrderID)
+    VALUES (NEW.OrderTime, NEW.OnePrice, NEW.Number, NEW.SumPrice, NEW.BookID, NEW.UserID, NEW.OrderID);
+END;
+
+CREATE TRIGGER check_order_status_before_refund
+    BEFORE UPDATE ON `Order`
+    FOR EACH ROW
+BEGIN
+    IF NEW.Status = '已退款' AND OLD.Status!= '已付款' THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Order is not paid, cannot be refunded.';
+    END IF;
+END ;
+
+CREATE TRIGGER trg_check_inventory_before_insert_order
+    BEFORE INSERT ON `Order`
+    FOR EACH ROW
+BEGIN
+    DECLARE stock_quantity INT;
+
+    -- 查询库存数量
+    SELECT BookNumber INTO stock_quantity FROM Book WHERE BookID = NEW.BookID;
+
+    -- 检查库存是否足够
+    IF stock_quantity IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '书籍不存在';
+    ELSEIF stock_quantity < NEW.Number THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '库存不足';
+    END IF;
+END;
+
+
+CREATE TRIGGER UpdateInventoryAndReturnOrder
+    AFTER UPDATE ON `Order`
+    FOR EACH ROW
+BEGIN
+    -- 检查新的状态是否为“已退款”
+    IF NEW.Status = '已退款' THEN
+        -- 更新图书表的库存
+        UPDATE Book
+        SET BookNumber = BookNumber + OLD.Number
+        WHERE BookID = OLD.BookID;
+
+        -- 删除销售表中对应的订单记录
+        DELETE FROM Sale
+        WHERE OrderID = OLD.OrderID;
+
+        -- 插入退货记录
+        INSERT INTO Return_order (OrderTime, OnePrice, Number, SumPrice, UserID, BookID, OrderID)
+        VALUES (OLD.OrderTime, OLD.OnePrice, OLD.Number, OLD.SumPrice, OLD.UserID, OLD.BookID, OLD.OrderID);
+    END IF;
+END;
+
+
+
+CREATE TRIGGER trg_check_supplier_price
+    BEFORE INSERT ON Inventory
+    FOR EACH ROW
+BEGIN
+    DECLARE min_price DECIMAL(10, 2);
+
+    -- 查找同一书目的最低价格
+    SELECT MIN(S_BookPrice) INTO min_price
+    FROM Supplier
+    WHERE BookID = NEW.BookID;
+
+    -- 检查供应商提供的价格是否是最低价格
+    IF NEW.InPrice > min_price THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '选择的供应商价格不是最低的，不允许进货。';
+    END IF;
+END;
+
+
+CREATE TRIGGER trg_update_book_number
+    AFTER INSERT ON Inventory
+    FOR EACH ROW
+BEGIN
+    -- 更新 Book 表中的库存数量
+    UPDATE Book
+    SET bookNumber = bookNumber + NEW.InNumber
+    WHERE BookID = NEW.BookID;
+END;
+
+INSERT INTO `Order` (OnePrice, Number, SumPrice, BookID, UserID) VALUES
+
+                                                                     (35.5,2,71.0,4,1);   -- 假设 BookID 1 对应《红楼梦》，UserID 1 为某用户
+
+
+INSERT INTO User (UserName, Password, Role) VALUES
+                                                ('D', '1', 'Customer'),
+                                                ('E', '1', 'Admin'),
+                                                ('F', '1', 'Customer');
+
+INSERT INTO Book (BookName, BookPrice, Author, Publisher, BookNumber) VALUES
+                                                                          ('红楼梦', 59.99, '曹雪芹', '人民文学出版社', 10),
+                                                                          ('西游记', 49.99, '吴承恩', '中华书局', 8),
+                                                                          ('三国演义', 39.99, '罗贯中', '人民文学出版社', 12),
+                                                                          ('水浒传', 45.00, '施耐庵', '中华书局', 7),
+                                                                          ('围城', 35.50, '钱钟书', '上海书店出版社', 5);
+
+INSERT INTO Supplier (BookID, BookName, SupplyName, S_BookPrice) VALUES
+                                                                     (1, '红楼梦', '新华书店', 35.00),
+                                                                     (1, '红楼梦', '当当网', 38.00),
+                                                                     (2, '西游记', '京东', 25.00),
+                                                                     (2, '西游记', '淘宝', 18.00),
+                                                                     (3, '三国演义', '中华书店', 32.00),
+                                                                     (3, '三国演义', '书香门第', 15.00),
+                                                                     (4, '水浒传', '人民文学出版社', 42.00),
+                                                                     (5, '围城', '浦东书城', 34.00),
+                                                                     (5, '围城', '南方书店', 36.00);
+
+-- 假设 '红楼梦' 书目的 BookID 为 1，'新华书店' 提供的价格为 35.00 是最低价
+INSERT INTO Inventory (InNumber, InPrice, InTotPrice, BookID, SupplierName, BookName)
+VALUES (10, 35.00, 350.00, 1, '新华书店', '红楼梦'); -- 允许插入
+
+-- 假设 '当当网' 的价格为 38.00 不是最低价
+INSERT INTO Inventory (InNumber, InPrice, InTotPrice, BookID, SupplierName, BookName)
+VALUES (15, 38.00, 570.00, 1, '当当网', '红楼梦'); -- 不允许插入，触发器会阻止
+

@@ -1,0 +1,14 @@
+{
+  "src": [
+    "pages/Login",
+    "pages/Main",
+    "pages/Loginpage",
+    "pages/Registerpage",
+    "pages/Wallet",
+    "pages/Book",
+    "pages/Allowance",
+    "pages/Appointment",
+    "pages/Evaluate",
+    "pages/Order"
+  ]
+}

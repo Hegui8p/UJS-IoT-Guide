@@ -1,0 +1,1 @@
+cmd_/root/simp_blkdev/simp_blkdev.ko := ld -r -m elf_x86_64  -z max-page-size=0x200000 -T ./scripts/module-common.lds  --build-id  -o /root/simp_blkdev/simp_blkdev.ko /root/simp_blkdev/simp_blkdev.o /root/simp_blkdev/simp_blkdev.mod.o ;  true

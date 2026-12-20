@@ -1,0 +1,71 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: μVision V5.36.0.0
+Copyright (C) 2021 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 EstherLeoDIAN@outlook.com, 1, LIC=14HV2-9V3CP-MML9I-T2E65-BZKPY-G3WVE
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.36.0.0
+Toolchain Path:  D:\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 7 (build 960)
+Assembler:       Armasm.exe V5.06 update 7 (build 960)
+Linker/Locator:  ArmLink.exe V5.06 update 7 (build 960)
+Library Manager: ArmAr.exe V5.06 update 7 (build 960)
+Hex Converter:   FromElf.exe V5.06 update 7 (build 960)
+CPU DLL:         SARMCM3.DLL V5.36.0.0
+Dialog DLL:      DCM.DLL V1.17.3.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.9.0
+Dialog DLL:      TCM.DLL V1.53.0.0
+ 
+<h2>Project:</h2>
+D:\桌面\嵌入式课设\hld\红绿灯\STM32F407-main\红绿灯实验\USER\TFTLCD.uvprojx
+Project File Date:  06/18/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 7 (build 960)', folder: 'D:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'TFTLCD'
+compiling main.c...
+main.c(244): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+              tpad_voltage = (float)tpad_adc_value * 3.3 / 4096;
+main.c(248): warning:  #167-D: argument of type "char *" is incompatible with parameter of type "u8 *"
+              LCD_ShowString(320, 690, 200, 24, 24, voltage_str);
+main.c(255): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+              if(tpad_voltage < 3.0) {
+main.c(279): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+          if(tpad_voltage < 3.0 && current_time - last_alert >= 1000 && !alert_sent)
+main.c(291): warning:  #223-D: function "strlen" declared implicitly
+              HAL_UART_Transmit(&UART1_Handler, (uint8_t*)recovery_msg, strlen(recovery_msg), HAL_MAX_DELAY);
+main.c(293): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+          else if(tpad_voltage >= 3.0 && alert_sent)
+main.c(297): warning:  #223-D: function "strlen" declared implicitly
+              HAL_UART_Transmit(&UART1_Handler, (uint8_t*)restored_msg, strlen(restored_msg), HAL_MAX_DELAY);
+main.c(38): warning:  #177-D: variable "lcd_id"  was declared but never referenced
+      u8 lcd_id[12];
+main.c(359): warning:  #68-D: integer conversion resulted in a change of sign
+    HAL_NVIC_SetPriority(EXTI2_IRQn, -1, -1);
+main.c(359): warning:  #68-D: integer conversion resulted in a change of sign
+    HAL_NVIC_SetPriority(EXTI2_IRQn, -1, -1);
+main.c: 10 warnings, 0 errors
+linking...
+Program Size: Code=32802 RO-data=19214 RW-data=64 ZI-data=2528  
+FromELF: creating hex file...
+"..\OBJ\Template.axf" - 0 Error(s), 10 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32F4xx_DFP.2.15.0.pack
+                Keil.STM32F4xx_DFP.2.15.0
+                STMicroelectronics STM32F4 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  D:\Users\Esthe\AppData\Local\Arm\Packs\Keil\STM32F4xx_DFP\2.15.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include
+
+<h2>Collection of Component Files used:</h2>
+Build Time Elapsed:  00:00:03
+</pre>
+</body>
+</html>

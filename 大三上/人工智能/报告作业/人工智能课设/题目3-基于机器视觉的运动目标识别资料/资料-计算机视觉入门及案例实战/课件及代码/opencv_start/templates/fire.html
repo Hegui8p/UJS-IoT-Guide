@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>警报</title>
+    <style>
+        /* 整体页面样式，添加全屏闪烁效果 */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000000;
+            margin: 0;
+            overflow: hidden;
+            animation: fullScreenFlash 1s infinite; /* 为整个页面添加全屏闪烁动画 */
+        }
+
+        /* 警报灯样式 */
+      .alarm {
+            width: 150px; /* 进一步增大尺寸，更醒目 */
+            height: 150px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000, 0 0 80px #ff0000;
+            animation: flash 1s infinite;
+        }
+
+        /* 定义警报灯闪烁动画关键帧 */
+        @keyframes flash {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* 文字样式 */
+      .text {
+            position: absolute;
+            color: #ffffff;
+            font-size: 40px; /* 继续增大字体尺寸 */
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            animation: textBlink 1s infinite; /* 文字闪烁动画 */
+        }
+
+        /* 文字闪烁动画关键帧 */
+        @keyframes textBlink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* 定义全屏闪烁动画关键帧 */
+        @keyframes fullScreenFlash {
+            0%, 100% {
+                background-color: #000000; /* 全黑背景 */
+            }
+            50% {
+                background-color: #ff0000; /* 闪烁时变为全红背景 */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="alarm"></div>
+    <div class="text">警报！警报！</div>
+</body>
+
+</html>

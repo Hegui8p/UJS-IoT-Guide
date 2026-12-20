@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>警报</title>
+    <style>
+        /* 整体页面样式 */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000000; /* 深黑色背景，更显严肃 */
+            margin: 0;
+            overflow: hidden; /* 隐藏页面溢出部分，让视觉更聚焦 */
+        }
+
+        /* 警报灯样式 */
+      .alarm {
+            width: 120px; /* 适当增大尺寸，使其更醒目 */
+            height: 120px;
+            background-color: #ff0000; /* 经典的红色，增强警示效果 */
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000, 0 0 80px #ff0000; /* 增加更多光影层次，营造闪烁的强烈效果 */
+            animation: flash 1s infinite;
+        }
+
+        /* 定义闪烁动画关键帧 */
+        @keyframes flash {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3; /* 让闪烁时的透明度更低，对比更明显 */
+            }
+        }
+
+        /* 文字样式 */
+      .text {
+            position: absolute;
+            color: #ffffff; /* 白色文字，与黑色背景对比鲜明 */
+            font-size: 32px; /* 增大字体尺寸，更突出 */
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; /* 为文字添加红色阴影，与警报灯呼应，增强整体感 */
+            animation: textBlink 1s infinite; /* 给文字也添加闪烁动画，与警报灯同步闪烁 */
+        }
+
+        /* 文字闪烁动画关键帧，和警报灯闪烁节奏一致 */
+        @keyframes textBlink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="alarm"></div>
+    <div class="text">警报！警报！</div>
+
+    <!-- 添加音频元素 -->
+    <audio id="alarmSound" autoplay loop>
+        <source src="alarm.mp3" type="audio/mpeg">
+        <!-- 如果浏览器不支持MP3格式，可以添加其他格式的音频源，比如下面的示例（可选） -->
+        <source src="alarm.wav" type="audio/wav">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <script>
+        // 获取音频元素对象
+        const audio = document.getElementById('alarmSound');
+
+        // 可以在这里添加更多对音频播放的控制逻辑，比如暂停、继续等功能（可选）
+        // 例如，以下是暂停音频的函数示例
+        function pauseSound() {
+            audio.pause();
+        }
+
+        // 例如，以下是继续播放音频的函数示例
+        function resumeSound() {
+            audio.play();
+        }
+
+    </script>
+</body>
+
+</html>

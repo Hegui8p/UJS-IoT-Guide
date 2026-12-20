@@ -1,0 +1,134 @@
+<mxfile host="Electron" modified="2025-01-06T03:36:56.032Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.1.16 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="WUQyjBU-UuJpnOYprAIK" version="22.1.16" type="device">
+  <diagram id="prtHgNgQTEPvFCAcTncT" name="Page-1">
+    <mxGraphModel dx="1221" dy="765" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="LE_GwogXD9AYUX9MntrD-1" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;图书销售管理系统&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="130" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-2" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;进货管理模块&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="140" y="280" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-3" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;用户退货管理模块&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="270" y="280" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-4" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;统计分析模块&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="400" y="280" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-5" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;销售管理模块&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="530" y="280" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-6" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-2" target="LE_GwogXD9AYUX9MntrD-1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="250" as="sourcePoint" />
+            <mxPoint x="270" y="200" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="175" y="240" />
+              <mxPoint x="380" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-7" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-3" target="LE_GwogXD9AYUX9MntrD-1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="450" y="240" as="sourcePoint" />
+            <mxPoint x="500" y="190" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="305" y="240" />
+              <mxPoint x="380" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-8" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="490" y="260" as="sourcePoint" />
+            <mxPoint x="380" y="190" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="435" y="240" />
+              <mxPoint x="380" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-9" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-5">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="540" y="250" as="sourcePoint" />
+            <mxPoint x="380" y="190" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="565" y="240" />
+              <mxPoint x="380" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-10" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;供应商选择&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-11" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;进货单生成&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="150" y="560" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-13" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;退货单生成&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="270" y="560" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-14" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;统计报表生成&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="400" y="560" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-15" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;销售单生成&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="510" y="560" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-16" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;总订单生成&lt;br&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=middle;spacingLeft=24;spacingRight=24;" vertex="1" parent="1">
+          <mxGeometry x="630" y="560" width="70" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-18" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-10" target="LE_GwogXD9AYUX9MntrD-2">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="40" y="560" as="sourcePoint" />
+            <mxPoint x="90" y="510" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="55" y="530" />
+              <mxPoint x="175" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-19" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-11">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="550" as="sourcePoint" />
+            <mxPoint x="170" y="530" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="185" y="530" />
+              <mxPoint x="170" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-20" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-13" target="LE_GwogXD9AYUX9MntrD-3">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="280" y="560" as="sourcePoint" />
+            <mxPoint x="330" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-21" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-14" target="LE_GwogXD9AYUX9MntrD-4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="420" y="560" as="sourcePoint" />
+            <mxPoint x="470" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-22" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-15" target="LE_GwogXD9AYUX9MntrD-5">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="610" y="540" as="sourcePoint" />
+            <mxPoint x="660" y="490" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="545" y="530" />
+              <mxPoint x="565" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LE_GwogXD9AYUX9MntrD-23" value="" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="LE_GwogXD9AYUX9MntrD-16">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="650" y="540" as="sourcePoint" />
+            <mxPoint x="560" y="530" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="665" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

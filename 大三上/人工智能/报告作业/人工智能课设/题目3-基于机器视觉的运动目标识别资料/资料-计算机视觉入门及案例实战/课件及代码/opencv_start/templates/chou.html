@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Roulette</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+       .wheel-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        canvas {
+            border: 2px solid #333;
+            border-radius: 50%;
+            background-color: #fff;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        /* Pointer styling */
+       .pointer {
+            position: absolute;
+            top: calc(50% - 10px);
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -100px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #FF0000; /* Pointer color */
+        }
+    </style>
+</head>
+<body>
+    <div class="wheel-container">
+        <canvas id="wheelCanvas" width="300" height="300"></canvas>
+        <div class="pointer"></div>
+        <button id="spinButton">Spin</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const spinButton = document.getElementById('spinButton');
+        const resultDisplay = document.getElementById('result');
+
+        const sectorAngle = (360 / 8);  // 每个选项的角度
+        const foodOptions = ["淮南牛肉汤", "火锅", "烧烤", "炒饭", "鸭血粉丝", "渔粉", "烤盘饭", "朱家小馆"];
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = Math.min(canvas.width, canvas.height) / 2 - 20;
+
+        function drawWheel() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < foodOptions.length; i++) {
+                const startAngle = (sectorAngle * i * (Math.PI / 180));
+                const endAngle = (sectorAngle * (i + 1) * (Math.PI / 180));
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = `hsl(${i * 45}, 70%, 50%)`;
+                ctx.fill();
+
+                const midAngle = (startAngle + endAngle) / 2;
+                const textX = centerX + (radius / 2) * Math.cos(midAngle);
+                const textY = centerY + (radius / 2) * Math.sin(midAngle);
+                ctx.fillStyle = "white";
+                ctx.font = "16px Arial";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(foodOptions[i], textX, textY);
+            }
+        }
+
+        function easeOut(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function spinWheel() {
+            spinButton.disabled = true; // Disable button
+            resultDisplay.textContent = ''; // Clear previous result
+
+            const minSpins = 5;
+            const maxSpins = 10;
+            const randomSpins = Math.floor(Math.random() * (maxSpins - minSpins + 1)) + minSpins; // 随机旋转圈数
+            const randomOffset = Math.random() * 360; // 随机的附加角度
+            const totalRotation = (randomSpins * 360) + randomOffset; // 总旋转角度
+
+            const duration = 3000 + Math.floor(Math.random() * 2000);
+            const start = performance.now();
+            const end = start + duration;
+            let currentRotation = 0;
+
+            function animate(timestamp) {
+                const now = timestamp;
+                if (now < end) {
+                    const progress = (now - start) / duration;
+                    const easedProgress = easeOut(progress);
+                    currentRotation = totalRotation * easedProgress;
+                    ctx.save();
+                    ctx.translate(centerX, centerY);
+                    ctx.rotate(currentRotation * (Math.PI / 180));
+                    drawWheel();
+                    ctx.restore();
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.save();
+                    ctx.translate(centerX, centerY);
+                    ctx.rotate(currentRotation * (Math.PI / 180));
+                    drawWheel();
+                    ctx.restore();
+
+                    const finalRotation = currentRotation % 360; // Align with pointer
+                    const finalSector = Math.floor(finalRotation / sectorAngle) % 8; // 计算最终指向点
+                    resultDisplay.textContent = `今天吃：${foodOptions[finalSector]}`; // Display result
+                    spinButton.disabled = false; // Re-enable button
+                }
+            }
+            animate(performance.now());
+        }
+
+        drawWheel();
+        spinButton.addEventListener('click', spinWheel);
+    </script>
+</body>
+</html>

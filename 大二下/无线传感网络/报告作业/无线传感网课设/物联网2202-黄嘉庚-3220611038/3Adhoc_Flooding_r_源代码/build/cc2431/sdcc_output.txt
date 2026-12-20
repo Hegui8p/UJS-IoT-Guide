@@ -1,0 +1,44 @@
+build/cc2431/app.c:199: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:205: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:207: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:209: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:211: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:213: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:215: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:217: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:233: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:235: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:237: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:239: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:1088: warning 126: unreachable code
+build/cc2431/app.c:887: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG
+strncpyz prevented buffer overrun!
+strncpyz prevented buffer overrun!
+strncpyz prevented buffer overrun!
+build/cc2431/app.c:2017: warning 126: unreachable code
+build/cc2431/app.c:2017: warning 126: unreachable code
+build/cc2431/app.c:2019: warning 126: unreachable code
+build/cc2431/app.c:2019: warning 126: unreachable code
+build/cc2431/app.c:2019: warning 126: unreachable code
+build/cc2431/app.c:2416: warning 110: conditional flow changed by optimizer: so said EVELYN the modified DOG
+build/cc2431/app.c:2671: warning 93: type 'double' not supported assuming 'float'
+build/cc2431/app.c:2671: warning 93: type 'double' not supported assuming 'float'
+build/cc2431/app.c:2673: warning 93: type 'double' not supported assuming 'float'
+build/cc2431/app.c:2673: warning 93: type 'double' not supported assuming 'float'
+build/cc2431/app.c:2678: warning 93: type 'double' not supported assuming 'float'
+build/cc2431/app.c:2687: warning 93: type 'double' not supported assuming 'float'
+build/cc2431/app.c:2687: warning 93: type 'double' not supported assuming 'float'
+build/cc2431/app.c:3268: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3300: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3325: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3372: warning 166: useless declaration (possible use of keyword as variable name)
+strncpyz prevented buffer overrun!
+strncpyz prevented buffer overrun!
+build/cc2431/app.c:3485: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3527: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3766: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3810: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3835: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3852: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3881: warning 166: useless declaration (possible use of keyword as variable name)
+build/cc2431/app.c:3896: warning 166: useless declaration (possible use of keyword as variable name)

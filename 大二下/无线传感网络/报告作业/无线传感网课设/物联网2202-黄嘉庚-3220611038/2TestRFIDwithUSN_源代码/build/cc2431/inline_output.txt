@@ -1,0 +1,107 @@
+Regular inlining
+     0.359 setup
+     0.453 entry point: __vector_0
+     0.453 entry point: __vector_1
+     0.453 entry point: __vector_10
+     0.453 entry point: __vector_11
+     0.453 entry point: __vector_12
+     0.453 entry point: __vector_13
+     0.453 entry point: __vector_14
+     0.453 entry point: __vector_15
+     0.453 entry point: __vector_16
+     0.453 entry point: __vector_17
+     0.453 entry point: __vector_2
+     0.453 entry point: __vector_3
+     0.453 entry point: __vector_4
+     0.453 entry point: __vector_5
+     0.453 entry point: __vector_6
+     0.453 entry point: __vector_7
+     0.453 entry point: __vector_8
+     0.453 entry point: __vector_9
+     0.453 entry point: main
+     0.453 folding constants 1
+     0.484 remove unused temps 1
+     0.515 compact stmts 1
+     0.515 updating vaddrof flags 1
+     0.531 copy propagation 1
+     0.796 remove unused vars 1
+     0.796     * (1)
+     1.031     * (2)
+     1.218     * (3)
+     1.406     * (4)
+     1.593 remove useless ifs and loops 1
+     1.593 dereferencing address-of 1
+     1.609 cleaning switches 1
+     1.625 brackets and dummy stmts 1
+     1.64 remove useless gotos 1
+     1.64 remove useless labels 1
+     1.64 folding constants 2
+     1.656 remove unused temps 2
+     1.656 compact stmts 2
+     1.656 updating vaddrof flags 2
+     1.656 copy propagation 2
+     1.687 remove unused vars 2
+     1.687     * (1)
+     1.718     * (2)
+     1.75 remove useless ifs and loops 2
+     1.75 dereferencing address-of 2
+     1.75 cleaning switches 2
+     1.765 brackets and dummy stmts 2
+     1.765 remove useless gotos 2
+     1.765 remove useless labels 2
+     1.765 folding constants 3
+     1.765 remove unused temps 3
+     1.765 compact stmts 3
+     1.765 updating vaddrof flags 3
+     1.781 copy propagation 3
+     1.796 remove unused vars 3
+     1.796     * (1)
+     1.828     * (2)
+     1.875 remove useless ifs and loops 3
+     1.875 dereferencing address-of 3
+     1.875 cleaning switches 3
+     1.875 brackets and dummy stmts 3
+     1.875 remove useless gotos 3
+     1.89 remove useless labels 3
+     1.89 folding constants 4
+     1.89 remove unused temps 4
+     1.89 compact stmts 4
+     1.89 updating vaddrof flags 4
+     1.89 copy propagation 4
+     1.921 remove unused vars 4
+     1.921     * (1)
+     1.953     * (2)
+     1.984 remove useless ifs and loops 4
+     1.984 dereferencing address-of 4
+     1.984 cleaning switches 4
+     1.984 brackets and dummy stmts 4
+     1.984 remove useless gotos 4
+     1.984 remove useless labels 4
+     2. folding constants 5
+     2. remove unused temps 5
+     2. compact stmts 5
+     2. updating vaddrof flags 5
+     2. copy propagation 5
+     2.015 remove unused vars 5
+     2.015     * (1)
+     2.062     * (2)
+     2.093 remove useless ifs and loops 5
+     2.093 dereferencing address-of 5
+     2.093 cleaning switches 5
+     2.093 brackets and dummy stmts 5
+     2.109 remove useless gotos 5
+     2.109 remove useless labels 5
+     2.109 folding constants 6
+     2.109 remove unused temps 6
+     2.109 compact stmts 6
+     2.125 updating vaddrof flags 6
+     2.125 copy propagation 6
+     2.14 remove unused vars 6
+     2.14     * (1)
+     2.171 remove useless ifs and loops 6
+     2.171 dereferencing address-of 6
+     2.171 cleaning switches 6
+     2.171 brackets and dummy stmts 6
+     2.187 remove useless gotos 6
+     2.187 remove useless labels 6
+     2.187 remove unused temps FINAL

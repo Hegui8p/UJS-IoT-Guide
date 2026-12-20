@@ -1,0 +1,30 @@
+设计思路：
+
+1.  界面输入参数生成图片，不输入参数使用默认参数，生成图片，点击上传图片上传
+2.  允许输入数据，上传数据，展示在另一个界面展示
+3.  login.py 为用户登录界面，注册后才能登录，因为只有一个账号，这里没有设置过多权限
+
+使用说明：
+
+同时运行send.py（login.py）和receiver.py，根据要求生成图片后，进行图片传输，数据传输。
+
+具体程序内容可以参考代码注释，每个函数后面介绍了该函数的作用。
+
+1111.png为背景图片，可自行替换。
+
+xxxx分布.png为发送端生成的图片。
+
+pic.jpg 为接收端接收到的图片，重命名为pic。
+
+user.db 为数据库的数据，里面存储有账户信息。
+
+如果需要替换阿里云的设备需替换以下部分：
+
+    设备三元组信息
+    product_key="k0qtqhfaxC0", # 替换为对应设备的ProductKey
+    device_name="receive", # 替换为对应设备的DeviceName
+    device_secret="6b69bf441c4649afc98d3e7c6ad09b7c", # 替换为对应设备的DeviceSecret
+
+    数据源路径
+    发布   lk.publish_topic( "/k0qts748G2u/Sender/user/update", '{"data":"hello world, I am Sender!"}' ) # 发送一条语句测试连接状态
+    订阅  lk.subscribe_topic("/k0qtqhfaxC0/receive/user/get", qos=1)  # 订阅数据源

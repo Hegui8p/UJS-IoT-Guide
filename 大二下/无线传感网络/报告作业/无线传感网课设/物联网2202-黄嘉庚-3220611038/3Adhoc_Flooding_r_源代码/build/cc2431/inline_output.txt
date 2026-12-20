@@ -1,0 +1,134 @@
+Regular inlining
+     0.124 setup
+     0.155 entry point: __vector_0
+     0.155 entry point: __vector_1
+     0.155 entry point: __vector_10
+     0.155 entry point: __vector_11
+     0.155 entry point: __vector_12
+     0.155 entry point: __vector_13
+     0.155 entry point: __vector_14
+     0.155 entry point: __vector_15
+     0.155 entry point: __vector_16
+     0.155 entry point: __vector_17
+     0.155 entry point: __vector_2
+     0.155 entry point: __vector_3
+     0.155 entry point: __vector_4
+     0.155 entry point: __vector_5
+     0.155 entry point: __vector_6
+     0.155 entry point: __vector_7
+     0.155 entry point: __vector_8
+     0.155 entry point: __vector_9
+     0.155 entry point: main
+     0.155 folding constants 1
+     0.155 remove unused temps 1
+     0.171 compact stmts 1
+     0.171 updating vaddrof flags 1
+     0.171 copy propagation 1
+     0.218 remove unused vars 1
+     0.218     * (1)
+     0.311     * (2)
+     0.39     * (3)
+     0.468     * (4)
+     0.546 remove useless ifs and loops 1
+     0.561 dereferencing address-of 1
+     0.561 cleaning switches 1
+     0.561 brackets and dummy stmts 1
+     0.561 remove useless gotos 1
+     0.561 remove useless labels 1
+     0.561 folding constants 2
+     0.561 remove unused temps 2
+     0.577 compact stmts 2
+     0.577 updating vaddrof flags 2
+     0.577 copy propagation 2
+     0.577 remove unused vars 2
+     0.577     * (1)
+     0.593     * (2)
+     0.608 remove useless ifs and loops 2
+     0.608 dereferencing address-of 2
+     0.608 cleaning switches 2
+     0.608 brackets and dummy stmts 2
+     0.608 remove useless gotos 2
+     0.608 remove useless labels 2
+     0.608 folding constants 3
+     0.608 remove unused temps 3
+     0.608 compact stmts 3
+     0.608 updating vaddrof flags 3
+     0.608 copy propagation 3
+     0.608 remove unused vars 3
+     0.608     * (1)
+     0.624     * (2)
+     0.64 remove useless ifs and loops 3
+     0.64 dereferencing address-of 3
+     0.64 cleaning switches 3
+     0.64 brackets and dummy stmts 3
+     0.655 remove useless gotos 3
+     0.655 remove useless labels 3
+     0.655 folding constants 4
+     0.655 remove unused temps 4
+     0.655 compact stmts 4
+     0.655 updating vaddrof flags 4
+     0.655 copy propagation 4
+     0.655 remove unused vars 4
+     0.655     * (1)
+     0.671     * (2)
+     0.686 remove useless ifs and loops 4
+     0.686 dereferencing address-of 4
+     0.686 cleaning switches 4
+     0.686 brackets and dummy stmts 4
+     0.686 remove useless gotos 4
+     0.686 remove useless labels 4
+     0.686 folding constants 5
+     0.686 remove unused temps 5
+     0.686 compact stmts 5
+     0.686 updating vaddrof flags 5
+     0.686 copy propagation 5
+     0.702 remove unused vars 5
+     0.702     * (1)
+     0.702     * (2)
+     0.718     * (3)
+     0.733 remove useless ifs and loops 5
+     0.733 dereferencing address-of 5
+     0.733 cleaning switches 5
+     0.733 brackets and dummy stmts 5
+     0.733 remove useless gotos 5
+     0.733 remove useless labels 5
+     0.733 folding constants 6
+     0.749 remove unused temps 6
+     0.749 compact stmts 6
+     0.749 updating vaddrof flags 6
+     0.749 copy propagation 6
+     0.749 remove unused vars 6
+     0.749     * (1)
+     0.765 remove useless ifs and loops 6
+     0.765 dereferencing address-of 6
+     0.765 cleaning switches 6
+     0.765 brackets and dummy stmts 6
+     0.765 remove useless gotos 6
+     0.765 remove useless labels 6
+     0.765 folding constants 7
+     0.765 remove unused temps 7
+     0.765 compact stmts 7
+     0.765 updating vaddrof flags 7
+     0.765 copy propagation 7
+     0.78 remove unused vars 7
+     0.78     * (1)
+     0.796 remove useless ifs and loops 7
+     0.796 dereferencing address-of 7
+     0.796 cleaning switches 7
+     0.796 brackets and dummy stmts 7
+     0.796 remove useless gotos 7
+     0.796 remove useless labels 7
+     0.796 folding constants 8
+     0.796 remove unused temps 8
+     0.811 compact stmts 8
+     0.811 updating vaddrof flags 8
+     0.811 copy propagation 8
+     0.811 remove unused vars 8
+     0.811     * (1)
+     0.827 remove useless ifs and loops 8
+     0.827 dereferencing address-of 8
+     0.827 cleaning switches 8
+     0.827 brackets and dummy stmts 8
+     0.827 remove useless gotos 8
+     0.827 remove useless labels 8
+     0.827 remove unused temps FINAL

@@ -1,0 +1,4 @@
+数据库使用的MySQL 图形化界面是datagrip
+需要先在datagrip中执行数据库的代码，然后数据库创建完成
+
+然后在python中打开database文件夹即可  一个py文件是后端  三个html文件是前端
